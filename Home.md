@@ -38,8 +38,55 @@ Instalar **bash**
       
 **RUN mkdir /opt/aitenea/data **  
       
-R**UN mkdir /opt/aitenea/data/csv/**
+**RUN mkdir /opt/aitenea/data/csv/**
 
+### 1.3. Despliegue
+#### 
+Actualmente AItenea cuenta con tres opciones de despliegue:
+
+* **Desarrollo:** Despliegue usando Docker y recarga de nodos automática al modificar su código.
+
+* **Producción:** Despliegue sin Docker.
+
+* **Producción en varios equipos:** Despliegue sin Docker, separando Node-RED y Django/Redis  en 2 equipos diferentes.
+
+El código desarrollado para este proyecto está disponible en el repositorio Git:
+[https://github.com/AerinSistemas/Aitenea](https://github.com/AerinSistemas/Aitenea).
+
+Para clonar el repositorio:
+
+**git clone https://github.com/AerinSistemas/Aitenea.git**
+
+##### 1.3.1 Despliegue para desarrollo (con Docker)
+
+Si deseamos desplegar la opción de desarrollo se deben seguir los siguientes pasos:
+* Generar el entorno. Nos situamos dentro del directorio raíz de AItenea y ejecutamos:
+           
+   **make devel** 
+
+* Iniciar el entorno. Una vez ejecutado el paso anterior, usamos el siguiente comando:
+
+  **make run** 
+
+Para un despliegue correcto, desde cero, previamente se deben borrar todos los contenedores, volúmenes e imágenes relacionados con AItenea. 
+
+##### 1.3.2. Despliegue para producción (sin Docker)
+
+Si deseamos desplegar la opción de producción se deben seguir los siguientes pasos:
+
+* Generar entorno de producción. Situados dentro de la carpeta raíz de AItenea ejecutamos:
+
+**make production**
+
+Al ejecutar el _script_ de despliegue, este nos preguntará por nuestro valores personalizados, si no queremos modificarlo, al pulsar _Enter_ se asignan los valores por defecto ([Figura 1.1 Despliegue de producción](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=id.n98y4mj73ou1)):
+- Django: 7000.
+- Redis: 6379.
+- Node-RED: 1880.
+
+
+
+
+* Iniciar Django y Redis. Situados en el directorio raíz ejecutamos:
 
 ***
 
