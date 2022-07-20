@@ -19,6 +19,13 @@ Instalar make en nuestro equipo con el siguiente comando:
 Instalar bash       
 sudo apt install bash-completion
 Se requiere instalar Docker (si se quiere hacer un despliegue para desarrollo), y se recomienda seguir las instrucciones del desarrollador:
+https://docs.docker.com/engine/install/ubuntu/
+https://docs.docker.com/compose/install/
+Se debe comprobar si dentro del directorio raíz aitenea existe la carpeta data/csv. En caso de que la carpeta no existiese se deben seguir los siguientes pasos:
+entrar dentro del directorio Docker/backend
+abrir fichero Dockerfile e incluir las siguientes líneas: 
+      RUN mkdir /opt/aitenea/data   
+      RUN mkdir /opt/aitenea/data/csv/
 
 
 ***
