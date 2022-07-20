@@ -7,4 +7,24 @@ Capa de bajo nivel o núcleo de la aplicación. Está conformada por una serie d
 Una capa intermedia, a modo de interfaz, entre la capa de bajo nivel y la capa superior.
 Una capa de alto nivel amigable a modo de interfaz gráfica de usuario para poder usar la funcionalidad de la capa de bajo nivel mediante programación de flujos.
 
+### 1.2 Dependencias
+####
+Antes de desplegar el proyecto es necesario disponer de las siguientes dependencias:
+Disponer de la herramienta de control de versiones, Git (https://git-scm.com/doc).
+sudo apt install git-all 
+Incluir el repositorio ElasticTools dentro de la carpeta raíz de AItenea a través del siguiente comando: 
+	git clone https://github.com/AerinSistemas/ElasticTools.git
+Instalar make en nuestro equipo con el siguiente comando:
+             sudo apt-get install build-essential
+Instalar bash       
+sudo apt install bash-completion
+Se requiere instalar Docker (si se quiere hacer un despliegue para desarrollo), y se recomienda seguir las instrucciones del desarrollador:
 
+
+***
+
+
+
+***
+
+***
