@@ -85,6 +85,9 @@ Al ejecutar el _script_ de despliegue, este nos preguntará por nuestro valores 
 
 
 
+![IMAGEN 1](https://photos.google.com/search/_tra_/photo/AF1QipN9zEsfrIVLYZIsA4eKC_pYgsqzG9lV9ul4MmR6)
+
+
 
 * Iniciar Django y Redis. Situados en el directorio raíz ejecutamos:
 
