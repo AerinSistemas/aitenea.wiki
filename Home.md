@@ -84,10 +84,8 @@ Al ejecutar el _script_ de despliegue, este nos preguntará por nuestro valores 
 - Node-RED: 1880.
 
 
-
+Figura 1.1 Despliegue de producción
 IMAGEN 1
-
-
 
 
 * Iniciar Django y Redis. Situados en el directorio raíz ejecutamos:
@@ -119,6 +117,7 @@ Cuando el script lo pida, deberemos definir los puertos externos que queramos us
 
 
 IMAGEN 2
+Figura 1.2. Representación esquemática de despliegue en varios equipos
 
 
 
@@ -227,20 +226,21 @@ AItenea Node-Desk está compuesto de varios elementos, como puede verse en [Figu
 
 
 IMAGEN 3
-
+Figura 2.1. AItenea Node-Desk
 
 
 * El panel de nodos ([Figura 2.2. Panel de nodos](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.x1f5itxtddze)): se encuentra en el lado izquierdo del lienzo y contiene nodos ya instalados y listos para usar. Aquí están visibles también los nodos específicos de AItenea. Los nodos están divididos en grupos, según su funcionalidad, hay varios grupos disponibles como por ejemplo: common, function, network, etc. Hay un repositorio disponible de donde se pueden instalar más nodos según necesidad. También se pueden construir nuevos nodos siguiendo la metodología de Node-Red.
 
 
 IMAGEN 4
+Figura 2.2. Panel de nodos
 
 
 * El panel de trabajo ([Figura 2.3. Panel de trabajo](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.xu0von1135e4)): es la parte central del lienzo donde se arrastran los nodos y se conectan para que realicen una tarea concreta. Si dicha tarea puede ser reutilizada como subtarea en otro estudio, se pueden crear y guardar subflujos de la siguiente manera: seleccionando la opción Subflow -> Create Subflow en el menú, que creará un subflujo en blanco y lo abrirá en el espacio de trabajo y donde se irán arrastrando los nodos correspondientes, de esta manera se simplifica la visualización. Realizando un doble click sobre un nodo seleccionado, se accede a la información sobre dicho nodo y su configuración. En la parte superior existen las pestañas, para poder tener varios lienzos, para crear distintos flujos. En la parte inferior derecha existe una opción para dar o quitar zoom al lienzo. Es útil en el caso de tener flujos muy extensos.
 
 
 IMAGEN 5
-
+Figura 2.3. Panel de trabajo
 
 
 * El panel de información/Debug ([Figura 2.4. Panel de información](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.4g25i76ecxsa)): en la parte izquierda del lienzo, que ofrece la información sobre el nodo seleccionado. También ofrece información sobre la ejecución de nodos y otros datos de Debug.
@@ -248,7 +248,7 @@ IMAGEN 5
 
 
 IMAGEN 6
-
+Figura 2.4. Panel de información 
 
 
 * **Pestañas de trabajo:** Los flujos pueden agruparse por pestañas, estas pestañas se pueden editar, borrar o crear al antojo del usuario. Las diferentes pestañas se muestran en la barra superior, justo encima del panel de trabajo. 
@@ -258,7 +258,7 @@ IMAGEN 6
 
 
 IMAGEN 7
-
+Figura 2.5. Botón Deploy 
 
 
 Este botón tiene dos tonos, azul para indicarnos que se han realizado cambios y que debe pulsarse para desplegarlos y gris oscuro, mostrando que el despliegue se ha realizado. 
@@ -286,26 +286,28 @@ Para cargar un fichero desde una base de datos Elasticsearch se debe usar el nod
 
 
 IMAGEN 8
+Figura 2.6. Nodo From Elasticsearch
 
 
 Al desplegar el nodo se abre la siguiente ventana, donde se nos piden los datos de conexión a la base de datos (pulsando el símbolo lápiz se abre la ventana de conexión de la base de datos) y deberemos especificar el nombre del nodo en la caja Node Name [Figura 2.7. Nodo From Elasticsearch, autentificación](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.b2j48klg8rvy).
 
 
 IMAGEN 9
-
+Figura 2.7. Nodo From Elasticsearch, autentificación 
 
 
 A continuación se selecciona el índice deseado del listado de índices disponibles en nuestra base de datos [Figura 2.8. Nodo From Elasticsearch, selección de índices…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.4q70jb44s379).
 
 
 IMAGEN 10
-
+Figura 2.8. Nodo From Elasticsearch, selección de índices 
 
 
 Una vez seleccionado el índice, se despliega automáticamente el listado con las variables disponibles, entre las cuales elegimos las variables predictoras X, y la (las) variables objetivo Y [Figura 2.9. Nodo From Elasticsearch, selección de variables](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.6mevp2m0fba9).
 
 
 IMAGEN 11
+Figura 2.9. Nodo From Elasticsearch, selección de variables
 
 
 Finalmente confirmamos la configuración pulsando Done, y nuestros datos ya están disponibles como datos de entrada de nuestro modelo. 
@@ -317,11 +319,215 @@ Finalmente confirmamos la configuración pulsando Done, y nuestros datos ya est�
 En el ejemplo que nos ocupa nuestra elección para recuperar los datos es un archivo CSV por lo cual recurrimos al bloque From-CSV ([Figura 2.10. Nodo From-CSV](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.gijzhzd2ftv8)).
 
 
-hg
+
 IMAGEN 12
+Figura 2.10. Nodo From-CSV 
+
+
+En la pantalla de despliegue se nos pide, como primer paso, nuestra autentificación ( introducir nuestros datos de usuario [Figura 2.11. Nodo From-CSV, autentificación de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.79htmzx5q5q9)).
+
+
+
+IMAGEN 13
+Figura 2.11. Nodo From-CSV, autentificación de usuario
+
+
+Seguidamente se nos abre la siguiente ventana donde se nos pide: nombrar el índice en la opción Index Name), seleccionar nuestro fichero pulsando Choose file, y finalmente pulsando Upload CSV se nos muestra que el fichero se ha cargado correctamente [Figura 2.12. Nodo From-CSV, selección y…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.m92ycyb3m4dd).
+
+
+
+IMAGEN 14
+Figura 2.12. Nodo From-CSV, selección y carga del fichero 
+
+
+Seguidamente seleccionamos nuestro índice (iris_file) del listado disponible en la opción Select a Index [Figura 2.13. Nodo From CSV, selección de índices](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.neojpdzf8fo).
+
+
+IMAGEN 15
+
+
+Figura 2.13. Nodo From CSV, selección de índices
+
+
+Una vez seleccionado nuestro índice, se nos despliega automáticamente el listado de variables disponibles, entre las cuales elegimos las variables predictoras X, y la(las) variables objetivo Y [Figura 2.14. Nodo From-CSV, selección de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.rhr6bnc92cwf).
+
+
+IMAGEN 16
+Figura 2.14. Nodo From-CSV, selección de variables
+
+
+Finalmente confirmamos la configuración pulsando Done, y nuestros datos ya están disponibles como datos de entrada de nuestro modelo. 
+
+##### 2.2.2 Configuración de una tubería
+
+Una vez elegidos los datos de entrada así como los atributos de entrada (X) y el target (y), si lo tuviera, hay que configurar la tubería de funcionalidad. Una tubería es un flujo completo de funcionalidad que puede realizar cualquiera de las siguientes acciones:
+
+1. Transformar datos según una o varias transformaciones realizadas en serie.
+2. Transformar los datos y aplicar finalmente  un modelo para entrenamiento.
+3. lmgAplicar un modelo para entrenamiento sin transformar los datos. 
+
+Para construir una tubería es imprescindible configurarla ya que esta quedará registrada y guardada para reproducirla (re-entrenarla) en el momento que se deseé. 
+
+
+IMAGEN 16
+Figura 2.15. Nodo Pline-set
+
+
+La tubería se configura a través del nodo Pline-set [Figura 2.15. Nodo Pline-set](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.nqdxljn5d8iy). Como primer paso se nos pide nuestros datos de usuario [Figura 2.16. Pline-set, autentificación de usuario…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.bekgb7ajjhrl)Seguidamente se nombra la tubería y se introduce una pequeña descripción de la misma. En el ejemplo que nos ocupa se trata de una clasificación de la flor de iris aplicando el algoritmo Kmeans [Figura 2.17. Nodo Pline-set, opciones](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.7uyns7f8jon).
+
+
+IMAGEN 17
+Figura 2.16. Pline-set, autentificación de usuario 
+
+
+
+IMAGEN 18
+
+
+Figura 2.17. Nodo Pline-set, opciones
+
+
+Obsérvese que existe la posibilidad de re-escribir la tubería, lo que evidentemente elimina la consecución de acciones de la anterior tubería. 
+
+###### 2.2.3.1 Selección de las tareas
+
+Una vez configurada la tubería es necesario acumular acciones o pasos sobre los datos de entrada, una o varias transformaciones y/o un modelo final. Las acciones se realizan en serie, empezando por la izquierda y de forma consecutiva. Cada paso o acción se añade mediante el nodo Pline-step [Figura 2.18. Nodo Pline-step](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.j5s3l1crbjqg).
+
+
+IMAGEN 19
+Figura 2.18. Nodo Pline-step
+
+
+Al añadir uno de estos pasos se nos pedirá identificarnos con nuestros datos de usuario [Figura 2.19. Nodo Pline-step, identificación de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.alljvy1jjyjr).
+
+
+IMAGEN 20
+Figura 2.19. Nodo Pline-step, identificación de usuario
+
+
+Seguidamente se nos abrirá una lista con todas las tareas implementadas en AItenea, que pueden ser de transformación (aitenea_transform) o de machine learning (aitenea_ai), en la opción Select Class Type, y se nos despliega la lista de algoritmos de tipo de la clase seleccionado [Figura 2.20. Nodo Pline-set, selección de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.sd2c68snkxn1).
+
+
+IMAGEN 21
+Figura 2.20. Nodo Pline-step, selección de clase, selección de algoritmo
+
+
+Hay que tener en cuenta que solo se permite un paso de machine learning que debe colocarse como paso final. Por el contrario, las transformaciones son ilimitadas. 
+
+Para este ejemplo no añadimos transformación alguna, únicamente un algoritmo de machine learning, por ejemplo un Kmeans, en la opción Select Class Name, y automáticamente se cargan los parámetros de dicho algoritmo, en nuestro caso: num_cluster, method, etc [Figura 2.21. Nodo Pline-step, carga de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.dpgq0l9f6awy)Estos parámetros tienen un valor por defecto o un rango con posibles valores aceptados por el mismo, para que el usuario escoja los más adecuados para su caso de estudio.
+
+
+IMAGEN 22
+Figura 2.21. Nodo Pline-step, carga de parámetros del algoritmo
+
+
+Como ya hemos mencionado la tubería puede contener tantas tareas de transformación como se considere necesario pero solamente una tarea de machine learning y debe ser la última. 
+
+
+##### 2.2.4. Ejecutar la tubería
+
+Una vez que se haya configurado la tubería seleccionando las tareas o pasos a aplicar sobre los datos de entrada [Figura 2.22. Nodo Pline-run](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.x6ombcqeuydc), se debe escoger la acción que se debe realizar sobre la misma (fit, fit_transform, fit_predict, predict), a través del nodo Pline-run [Figura 2.23. Nodo Pline-run,selección de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.hkihaf95f586).
+
+
+IMAGEN 23
+Figura 2.22. Nodo Pline-run 
+
+
+
+IMAGEN 24
+Figura 2.23. Nodo Pline-run, selección de la acción a realizar 
+
+
+Todos los modelos de machine learning aprenden de los datos con los que los entrenamos y a partir de ellos, intentan encontrar o inferir el patrón que les permita predecir el resultado para un nuevo caso. Para poder calibrar el modelo necesitaremos probarlo con un conjunto de datos que el modelo no haya visto durante el entrenamiento. Es por ello que en todo proceso de aprendizaje automático, los datos de trabajo se dividen en dos partes: datos de entrenamiento y datos de prueba o test. La opción Training set size en nuestro nodo nos permite dividir el set de datos de entrada [Figura 2.24. Nodo Pline-run, selección de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.arl8p160pqk2).
+
+
+IMAGEN 25
+Figura 2.24. Nodo Pline-run, selección de test and training data 
+
+
+##### 2.2.5. Informe de ejecución
+
+El nodo Redis-SUB [Figura 2.25. Nodo Redis-SUB](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.oc3yfrvme4a) ofrece un informe sobre el estado de ejecución de la tubería, gestionados por la API Reports [3.2.2. Reports](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.oeb6yftrjk5n), que se muestra en el panel lateral derecho, en la pestaña Debug.
+
+
+IMAGEN 26
+Figura 2.25. Nodo Redis-SUB
+
+
+Desplegando cada uno de los mensajes se nos presenta información útil sobre la tubería, el resultado de la misma, y se nos informa si ha ocurrido algún error durante la ejecución. 
+
+
+IMAGEN 27
+Figura 2.26. Pestaña de información 
+
+
+La información ofrecida [Figura 2.26. Pestaña de información](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.n3msgeht7wpy) por el nodo consiste básicamente en un beatheart de AItenea con el tiempo de ejecución, además de las características de la tubería en ejecución. Cuando se está empleando un método basado en algoritmos genéticos el informe podrá incluir el resultado de la función de fitness de cada individuo. 
+
+No es estrictamente necesario intercalar un nodo de reporte, pero ayuda a saber qué está pasando dentro de AItenea cuando se ejecuta una tubería. Hay que tener en cuenta que algunos métodos pueden demorar mucho, especialmente en estos casos es muy útil el uso de estos nodos informativos.
+
+El nodo de informe de ejecución debe colocarse en paralelo junto al bloque de ejecución, tal y como se sugiere en la siguiente imagen [Figura 2.27. Conexión del nodo Redis-SUB](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.kslcxsibqmtw):
+
+
+IMAGEN 28
+Figura 2.27. Conexión del nodo Redis-SUB
+
+Igualmente es necesario colocar un bloque de Debug tras el nodo de informe si queremos visualizar las salidas que este nos ofrece. 
+
+## 2.3 Cargar modelos
+
+Una vez que hemos entrenado una tubería (según hemos visto en el [a](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.2t4qcuwbha89)partado [2.2. Crear modelos](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.2t4qcuwbha89)), incluso aunque esta solo consista en una serie de transformaciones, podemos recuperarla para ejecutarla de forma recurrente con nuevos datos. Por ejemplo, en el caso de clasificación de la flor de iris, el modelo alimentado con nuevos datos nos permitirá predecir resultados. Cada una de las acciones de transformación de los datos que tenga la tubería se van a realizar secuencialmente por lo que no va a ser necesario transformar previamente los mismos. Como puede verse es un método rápido de desplegar modelos de machine learning.
+
+AItenea dispone de un nodo que permite cargar un modelo ya existente en AItenea, este bloque se denomina Model-get [Figura 2.28. Nodo Model-get](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.8ybbgoeky7z2).
+
+
+IMAGEN 29
+Figura 2.28. Nodo Model-get 
+
+
+Volvamos a nuestro ejemplo de clasificación de la flor de iris, y supongamos que necesitamos ‘recuperar’ el modelo y realizar una nueva predicción, porque disponemos de datos actualizados para nuestro modelo de estudio [Figura 2.29. Ejemplo de tubería](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.4w568zf4ov36).
+
+
+IMAGEN 30
+Figura 2.29. Ejemplo de tubería
+
+A continuación describimos cada uno de los bloques que constituyen una tubería de estas características. 
+
+##### 2.3.1 Fuente de datos
+
+Cargamos nuestro fichero de datos a través de alguna de las fuentes de datos disponibles, tal como se ha detallado en [2.2.1. Selección de los datos](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.mocz5xb9da6j). Estos datos sólo deberán cumplir un requisito, contener los mismos atributos que se usaron para entrenar el modelo.
+
+##### 2.3.1 Carga de modelos
+
+Todas las tuberías entrenadas se encuentran guardadas en AItenea y son accesibles mediante el nodo Model-get. En la primera ventana de despliegue se nos pide nuestra autentificación [Figura 2.30. Nodo Model-get, identificación de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.wzz1x4c78bjl).
+
+
+IMAGEN 31
+Figura 2.30. Nodo Model-get, identificación de usuario
+
+
+Posteriormente se nos abre la ventana de selección del modelo (Select pLine Name), entre los ya existentes en AItenea [Figura 2.31. Nodo Model-get, selección del…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.ydm4nr6xxeco).
+
+
+IMAGEN 32
+Figura 2.31. Nodo Model-get, selección del modelo a carga
+
+
+En nuestro caso seleccionando el modelo kmeans se carga automáticamente la información del mismo: la descripción, el nombre del fichero de datos de entrada, las variables predictoras (pLine X) y objetivo (pLine y) utilizadas para crear el modelo [Figura 2.32. Nodo Model-get, despliegue de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.h30tjwqwrb1f).
+
+
+IMAGEN 33
+Figura 2.32. Nodo Model-get, despliegue de la información del modelo
+
+
+
+
+
+
+
+
+
+c
 ***
-
-
 
 ***
 
