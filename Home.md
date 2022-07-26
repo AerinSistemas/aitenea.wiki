@@ -267,22 +267,58 @@ Este botón tiene dos tonos, azul para indicarnos que se han realizado cambios y
 AItenea Node-Desk funciona según el paradigma de programación de flujo, es decir, las construcciones que realicemos se ejecutarán de izquierda a derecha, donde en el extremo izquierdo se encontrarán las entradas y a la derecha las posibles salidas. AItenea Node-Desk permite usar, en las entradas y en las salidas de la funcionalidad propias de AItenea cualquier bloque de los proporcionados por Node-Red, siempre y cuando exista una coherencia. No obstante en los siguientes párrafos describiremos el uso exclusivo de los bloques de AItenea, vista la funcionalidad principal pondremos un ejemplo de coexistencia entre bloques de Node-Red y los de AItenea. 
 Comenzamos aquí una pequeña descripción de cómo construir una funcionalidad o tubería en AItenea Node-Desk.
 
+## 2.2 Crear modelos
+
+
+Supongamos que deseamos crear un clasificador (modelo clasificador), digamos por ejemplo para el conocido conjunto de datos flor Iris (o conjunto de datos iris de Fisher https://gist.github.com/netj/8836201). Lo primero que debemos tener es el propio conjunto de datos, posteriormente escoger el modelo de clasificación, y por último ejecutar el modelo.
+Presentamos a continuación pasos a paso el proceso para construir nuestro clasificador. 
+
+
+##### 2.2.1. Selección de los datos
+ 
+En la versión actual de AItenea disponemos de tres formas de adquirir este conjunto: bien de un archivo CSV, donde la cabecera debe estar disponible en la primera fila; bien mediante un índice en la conocida base de datos Elasticsearch, pero para esta opción deberíamos tener en un servidor corriendo esta base de datos; y por último mediante un conjunto de datos introducidos a mano. 
+
+Describimos aquí únicamente las dos primeras posibilidades ya que la última solo es recomendable para un conjunto reducido de datos, para pruebas rápidas. 
+
+###### 2.2.1.1.  Selección desde la base de datos
+
+Para cargar un fichero desde una base de datos Elasticsearch se debe usar el nodo From-Elasticsearch, que describimos a continuación ([Figura 2.6. Nodo From Elasticsearch](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.4w2hpdd13ebi)).
+
+
+IMAGEN 8
+
+
+Al desplegar el nodo se abre la siguiente ventana, donde se nos piden los datos de conexión a la base de datos (pulsando el símbolo lápiz se abre la ventana de conexión de la base de datos) y deberemos especificar el nombre del nodo en la caja Node Name [Figura 2.7. Nodo From Elasticsearch, autentificación](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.b2j48klg8rvy).
+
+
+IMAGEN 9
 
 
 
+A continuación se selecciona el índice deseado del listado de índices disponibles en nuestra base de datos [Figura 2.8. Nodo From Elasticsearch, selección de índices…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.4q70jb44s379).
+
+
+IMAGEN 10
 
 
 
+Una vez seleccionado el índice, se despliega automáticamente el listado con las variables disponibles, entre las cuales elegimos las variables predictoras X, y la (las) variables objetivo Y [Figura 2.9. Nodo From Elasticsearch, selección de variables](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.6mevp2m0fba9).
+
+
+IMAGEN 11
+
+
+Finalmente confirmamos la configuración pulsando Done, y nuestros datos ya están disponibles como datos de entrada de nuestro modelo. 
 
 
 
+###### 2.2.1.2.  Selección desde fichero CSV
+
+En el ejemplo que nos ocupa nuestra elección para recuperar los datos es un archivo CSV por lo cual recurrimos al bloque From-CSV ([Figura 2.10. Nodo From-CSV](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.gijzhzd2ftv8)).
 
 
-
-
-
-
-
+hg
+IMAGEN 12
 ***
 
 
