@@ -85,11 +85,203 @@ Al ejecutar el _script_ de despliegue, este nos preguntará por nuestro valores 
 
 
 
-![IMAGEN 1](https://photos.google.com/search/_tra_/photo/AF1QipN9zEsfrIVLYZIsA4eKC_pYgsqzG9lV9ul4MmR6)
+IMAGEN 1
+
 
 
 
 * Iniciar Django y Redis. Situados en el directorio raíz ejecutamos:
+
+**make run-production-backend**
+
+* Iniciar el entorno Node-RED. Situados en el directorio raíz AItenea ejecutamos:
+
+**make run-production-nodered**
+
+##### 1.3.3. Despliegue para producción en varios equipos
+
+AItenea cuenta con una opción de despliegue en la cual la parte de Django/Redis y la parte de Node-Red se puedan desplegar en equipos diferentes [Figura 1.2. Representación esquemática de despliegue en varios equipos](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.dcuihyw0cunt).
+
+El script pedirá introducir la IP pública del equipo donde estará desplegada la otra parte de AItenea: 
+
+* Al desplegar el entorno de Node-RED deberemos introducir la IP de Django/Redis.
+
+* Al desplegar el entorno de Django/Redis debemos introducir la IP de Node-RED.
+
+Cuando el script lo pida, deberemos definir los puertos externos que queramos usar, si no introducimos puertos se asignan los valores por defecto:
+
+-Django: 7000.
+
+-Redis: 6379.
+
+-Node-RED: 1880.
+
+
+
+IMAGEN 2
+
+
+
+Figura 1.2. Representación esquemática de despliegue en varios equipos
+
+Despliegue en el primer equipo:
+
+* Generamos el entorno para Django/Redis con el siguiente comando:
+
+**make production-backend**
+
+Nos pedirá introducir IP y puertos del equipo.
+
+* Iniciamos Django y Redis, a través del comando:
+
+**make run-production-backend **
+
+Despliegue en el segundo equipo:
+
+* Generamos el entorno para Node-RED con el siguiente comando:
+
+**make production-nodered**
+
+Nos pedirá introducir IP y puertos del equipo.
+
+* Iniciamos Node-RED, a través del comando:
+
+**make run-production-nodered **
+
+### 1.4 Estructura del repositorio AItenea
+####
+
+Una vez que el usuario haya instalado AItenea siguiendo las indicaciones [1.3. Despliegue](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.gyzh312kb0cm) se encuentra una estructura de directorios como la que describimos a continuación:
+
+aitenea/
+
+        _|---- aitenea_api_
+
+        _|---- aitenea_core_
+
+        _|---- aitenea_node-red_
+
+        _|---- docker_
+
+        _|---- docs_
+
+        _|---- elastictools_
+
+        _|---- exceptions_
+
+        _|---- logsconf_
+
+        _|---- scripts_
+
+        ___init__.py_
+
+        _.env_
+
+        _.gitingnore_
+
+        _.gitlab-ci.yml_
+
+        _babe.config.json_
+
+        _docker-compose.yml_
+
+        _makefile_
+
+        _package.json_
+
+        _Readme.md_
+
+        _redis.conf_
+
+        _webpack.config.js_
+
+
+**aitenea_api:** representa la capa de negocio. Esta capa proporciona una API REST totalmente funcional que sirve como interfaz entre una aplicación de alto nivel y el núcleo o aitenea_core.  
+
+**aitenea_core:** incluye los elementos básicos que conforman la capa de bajo nivel y los métodos o algoritmos introducidos, ya sean de transformación o de machine learning. 
+
+**aitenea_node-red:** Contiene la arquitectura de los nodos implementados específicamente para AItenea; los correspondiente ficheros .html, .js, package.json.
+
+**elastictools:** Es la herramienta desarrollada a medida para conectar una base de datos Elasticsearch con AItenea. Su funcionalidad es gestionar los índices existentes en la base de datos.
+
+**docs:** contiene los manuales explicativos de aitene_core, aitene_api, y aitene_nodes.
+
+**exceptions:** Incluye las clases auxiliares de AItenea para gestionar las excepciones.
+
+**logsconf:** Incluye las herramientas del logging de AItenea.
+
+**scripts: **Contiene todo los scripts de instalación de AItenea.
+En los siguiente capítulos describiremos con un poco más de detalle la estructura de la capa de bajo nivel aitenea_core, y la capa de alto nivel aitenea_node-red.
+
+
+## 2. AItenea en 30 minutos
+####
+Existen dos formas de usar AItenea: una AItenea para un uso amigable, que no requiere conocimientos de programación previos, AItenea Node-Desk; por otro lado un uso de AItenea como framework, cuyo fin es el de codificar nuevos algoritmos para que estos puedan usarse posteriormente en el AItenea Node-Desk. En este paseo por AItenea nos centraremos exclusivamente en  AItenea Node-Desk, dejando su uso como framework para el capítulo “Guía de desarrollo”. 
+
+
+### 2.1. Un paseo por AItenea Node-Desk 
+####
+Una vez realizada la instalación, el acceso al AItenea-Desk se realiza a través del siguiente link: [http://0.0.0.0:1880/](http://0.0.0.0:1880/), o en su defecto en la IP y puerto que el usuario ha escogido durante el despliegue de la herramienta.
+
+AItenea Node-Desk está compuesto de varios elementos, como puede verse en [Figura 2.1. AItenea Node-Desk](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.a48tr1wd8idg):
+
+
+IMAGEN 3
+
+
+
+* El panel de nodos ([Figura 2.2. Panel de nodos](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.x1f5itxtddze)): se encuentra en el lado izquierdo del lienzo y contiene nodos ya instalados y listos para usar. Aquí están visibles también los nodos específicos de AItenea. Los nodos están divididos en grupos, según su funcionalidad, hay varios grupos disponibles como por ejemplo: common, function, network, etc. Hay un repositorio disponible de donde se pueden instalar más nodos según necesidad. También se pueden construir nuevos nodos siguiendo la metodología de Node-Red.
+
+
+IMAGEN 4
+
+
+* El panel de trabajo ([Figura 2.3. Panel de trabajo](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.xu0von1135e4)): es la parte central del lienzo donde se arrastran los nodos y se conectan para que realicen una tarea concreta. Si dicha tarea puede ser reutilizada como subtarea en otro estudio, se pueden crear y guardar subflujos de la siguiente manera: seleccionando la opción Subflow -> Create Subflow en el menú, que creará un subflujo en blanco y lo abrirá en el espacio de trabajo y donde se irán arrastrando los nodos correspondientes, de esta manera se simplifica la visualización. Realizando un doble click sobre un nodo seleccionado, se accede a la información sobre dicho nodo y su configuración. En la parte superior existen las pestañas, para poder tener varios lienzos, para crear distintos flujos. En la parte inferior derecha existe una opción para dar o quitar zoom al lienzo. Es útil en el caso de tener flujos muy extensos.
+
+
+IMAGEN 5
+
+
+
+* El panel de información/Debug ([Figura 2.4. Panel de información](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.4g25i76ecxsa)): en la parte izquierda del lienzo, que ofrece la información sobre el nodo seleccionado. También ofrece información sobre la ejecución de nodos y otros datos de Debug.
+
+
+
+IMAGEN 6
+
+
+
+* **Pestañas de trabajo:** Los flujos pueden agruparse por pestañas, estas pestañas se pueden editar, borrar o crear al antojo del usuario. Las diferentes pestañas se muestran en la barra superior, justo encima del panel de trabajo. 
+
+* **Deploy y herramientas** ([Figura 2.5. Botón Deploy](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.1wltym88xpyt)): Justo encima del panel informativo se encuentra el Deploy y las herramientas de gestión. Las herramientas de gestión permiten crear agrupaciones de flujos, bloques que representan flujos y también añadir nodos propios de Node-Red desarrollados por la comunidad. El botón de Deploy es fundamental ya que debe ser pulsado para confirmar los cambios realizados en los flujos.
+
+
+
+IMAGEN 7
+
+
+
+Este botón tiene dos tonos, azul para indicarnos que se han realizado cambios y que debe pulsarse para desplegarlos y gris oscuro, mostrando que el despliegue se ha realizado. 
+
+
+AItenea Node-Desk funciona según el paradigma de programación de flujo, es decir, las construcciones que realicemos se ejecutarán de izquierda a derecha, donde en el extremo izquierdo se encontrarán las entradas y a la derecha las posibles salidas. AItenea Node-Desk permite usar, en las entradas y en las salidas de la funcionalidad propias de AItenea cualquier bloque de los proporcionados por Node-Red, siempre y cuando exista una coherencia. No obstante en los siguientes párrafos describiremos el uso exclusivo de los bloques de AItenea, vista la funcionalidad principal pondremos un ejemplo de coexistencia entre bloques de Node-Red y los de AItenea. 
+Comenzamos aquí una pequeña descripción de cómo construir una funcionalidad o tubería en AItenea Node-Desk.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ***
 
