@@ -588,6 +588,140 @@ Figura 3.2. Listado, en el nodo Pline-step, de los algoritmos implementados en A
 
 ###### 3.1.2.1. StandardScaler
 
+Es un algoritmo que realiza una transformación de los datos que se le pasan como entrada. Cuando el conjunto de datos de estudio contiene variables que son diferentes en escala, es recomendable transformar los mismos eliminando la media y escalando los datos de forma que su varianza sea igual a 1. La transformación se realiza de forma independiente en cada variable mediante el cálculo de las estadísticas relevantes en las muestras en el conjunto de entrenamiento. La media y la desviación estándar se almacenan para ser utilizadas posteriormente a través del método _transform_.
+
+Mostramos a modo de ejemplo cómo usar este algoritmo importando el módulo correspondiente y pasando los parámetros de la clase de forma adecuada, como un diccionario. Usamos un set de datos artificial cuya transformación es conocida de antemano. A través de la función test de pandas asert_frame_equal comprobamos que el resultado que devuelve el algoritmo corresponde con el esperado. 
+
+Este algoritmo puede ser usado, si así se considera, como paso previo a un modelo de machine learning. 
+
+
+IMAGEN 37
+
+
+##### 3.1.3. Algoritmos de machine learning 
+
+###### 3.1.3.1. Kmeans
+
+Es un algoritmo de clasificación no supervisada (clusterización) que agrupa las variables en k-grupos basándose en la similitud de sus características. La agrupación se realiza minimizando la suma de distancias entre cada variable y el centroide de su grupo o cluster. Se suele usar la distancia cuadrática. El algoritmo tal como está implementado en AItenea, incluye una mejora, contiene un método para calcular el número óptimo de clases k. 
+
+Mostramos una representación esquemática en la [Figura 3.3. Representación esquemática del algoritmo Kmeans](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.968xexf560nq).
+
+
+IMAGEN 38
+Figura 3.3. Representación esquemática del algoritmo Kmeans
+
+
+En el ejemplo que proponemos a continuación verificamos que el algoritmo de clasificación asigna correctamente los datos de entrada, generados artificialmente, a una de las dos clases definidas, 0 o 1. 
+
+
+IMAGEN 39
+
+
+###### 3.1.3.2. Random Forest
+
+El método de Random Forest (Bosque aleatorio) pertenece a la clase de métodos de conjunto, que combina las predicciones de varios estimadores base construidos con un algoritmo de aprendizaje dado para mejorar la robustez y la generalización del algoritmo.
+
+El bosque aleatorio es un estimador que se ajusta a una serie de árboles de decisión de regresión en varios subconjuntos del conjunto de datos y utiliza el promedio para mejorar la precisión predictiva y controlar el sobreajuste. La principal ventaja es la mejora del rendimiento de generalización durante el entrenamiento, que se consigue compensando los errores de las predicciones de los distintos árboles de decisión.
+
+En la [Figura 3.4. Representación esquemática del algoritmo Random Forest](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.z8hh0t6pamvx), mostramos una representación esquemática del algoritmo. Cada árbol individual en el bosque aleatorio realiza una predicción de clase y la clase con más votos se convierte en la predicción de nuestro modelo.
+
+
+IMAGEN 40
+Figura 3.4. Representación esquemática del algoritmo Random Forest
+
+
+En el ejemplo que proponemos, y usando el algoritmo Random Forest, verificamos otro elemento importante en AItenea que es la correcta gestión de las excepciones, que son errores específicos que es necesario controlar. El test que proponemos lanza el mensaje de NotFitError si se pretende hacer una predicción con el modelo, sin haberlo previamente entrenado con fit. Solamente a partir de los parámetros generados en el método fit, se puede realizar una predicción sobre nuevos datos presentados al algoritmo y se devuelve el resultado de la predicción.
+
+
+IMAGEN 41
+
+
+###### 3.1.3.3. Random Forest
+
+El objetivo de un modelo de regresión lineal es tratar de explicar la relación que existe entre una variable dependiente (variable respuesta Y) y un conjunto de variables independientes (variables explicativas X). El algoritmo se ajusta a un modelo lineal para minimizar la suma de los cuadrados de las diferencias entre los valores reales/observados y los valores estimados por el modelo.
+
+Se muestra una explicación gráfica en la [Figura 3.5. Representación esquemática del algoritmo de Regresión Lineal](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=id.y1g4yplfh35h) .
+
+
+IMAGEN 42
+Figura 3.5. Representación esquemática del algoritmo de Regresión Lineal
+
+
+Todos los algoritmos supervisados, como en el caso que nos ocupa, se requiere un set de datos etiquetado que se le presenta al algoritmo al mismo tiempo que le indica cuál es la respuesta correcta en cada caso. De esta forma el algoritmo puede “aprender” una función capaz de predecir el atributo objetivo para nuevas muestras (registros) de datos. Verificamos a través del siguiente test, que la clase lanza NotOutputError si no se proporciona el set etiquetado cuando se realiza el fit del modelo.
+
+
+IMAGEN 43
+
+
+##### 3.1.4. Optimización de parámetros con algoritmia genética.
+
+Los algoritmos de machine learning ([3.1.3. Algoritmos de machine learning](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.zaovlqbtgnl9)) tienen distintos hiperparámetros, que son parámetros ajustables que permiten controlar el proceso de entrenamiento de un modelo y de la optimización de los cuales va a depender, en gran medida, el rendimiento de dicho modelo. Los hiperparámetros, que pueden resultar óptimos, ante condiciones cambiantes en las entradas pueden dar peores resultados. Existen varios métodos de búsqueda de hiperparámetros: ajuste manual, búsqueda de cuadrícula (grid search), búsqueda aleatoria, optimización bayesiana, optimización basada en el gradiente u optimización evolutiva.
+
+En el desarrollo incluido en nuestro framework hemos optado por implementar el método de optimización evolutiva, dado que consideramos que puede ser una buena alternativa en muchos casos, especialmente cuando la variabilidad de los hiperparámetros es grande. Una ventaja de este método es que nos proporciona una selección de los “más aptos” de tal manera que los mejores calificados en la carrera evolutiva pueden usarse de forma colaborativa, como segundas opciones o trabajando para entornos específicos, cada uno donde haya dado los mejores resultados. Un algoritmo genético tiene como objetivo optimizar una función que depende de los hiperparámetros definidos. La cadena evolutiva termina cuando se cumple un criterio de finalización, que puede ser: un valor mínimo para la función de optimización, un número total de generaciones o un criterio de convergencia.
+
+El proceso que sigue un algoritmo evolutivo se representa esquemáticamente en la [Figura 3.6. Representación esquemática del algoritmo evolutivo](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.t8odqt19et). Se parte de una generación de individuos (generación 0), se somete a reproducciones y mutaciones de los individuos, y posteriormente se evalúa la función fitness. Se repite el proceso hasta conseguir que se cumpla el criterio de convergencia.
+
+
+IMAGEN 44 
+Figura 3.6. Representación esquemática del algoritmo evolutivo
+
+
+Para que los hiperparámetros escogidos puedan funcionar como genes en el algoritmo evolutivo, es necesario realizar la codificación de los mismos. Inicialmente hemos investigado el método denominado Dynamic Parameter Encoding (DPE) por ser una solución clásica. 
+
+
+### 3.2. Panel de control de Altenea
+
+Para nuestro proyecto AItenea ha sido desarrollado un panel de control con tres funciones: hace uso de la interfaz que pone a disposición la aplicación de Reports, recopila toda la documentación del proyecto y sirve como repositorio de las Plines (tuberías) creadas por un usuario, desde donde podrá explorarlas y, si lo desea, también administrarlas. En la [Figura 3.7. Backend AItenea. Pantalla de login](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.348cbxs1szfu) se muestra una captura de pantalla del Control Center.
+
+El acceso al panel de control se realiza a través de la siguiente URL: http://0.0.0.0:7000/ o en su defecto los valores IP y puertos que el usuario haya escogido en el despliegue de AItenea. 
+
+
+IMAGEN 45
+Figura 3.7. Backend AItenea. Pantalla de login
+
+
+IMAGEN 46
+Figura 3.8. Backend AItenea. Pantalla Plines List
+
+
+En la parte superior izquierda del panel el usuario puede escoger el idioma en el cual se le presenta la información: ES (Español) o EN (Inglés). El menú que se nos abre contiene en el panel izquierdo: 
+
+* Un listado de las tuberías: Plines.
+* Un listado de reportes: Reports.
+* Un listado de algoritmos: Algorithms.
+* El panel de administración: Development.
+
+##### 3.2.1.Plines
+
+Haciendo click en Plines, se nos ofrece una lista con las Plines (tuberías) [Figura 3.9. Listado de las Plines](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.h7a21dwlog32) creadas por el usuario. Se nos permite ordenar las Plines por el nombre o por la fecha de su creación.
+
+La vista ofrece un filtro, en la parte derecha del panel, que nos permite seleccionar por las Plines totales, Plines entrenadas o Plines no entrenadas. 
+
+El botón azul Actions nos permite borrar las Plines, una por una, o todas a la vez.
+
+
+IMAGEN 47 
+Figura 3.9. Listado de las Plines
+
+
+También se puede elegir el número de resultados que se muestran en la página: 4, 8, 12 o 20. 
+
+Haciendo click sobre una de las Pline de la lista, se despliega la siguiente información detallada [Figura 3.10. Descripción de las Plines](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.5hbrrsogm91y):
+
+* El nombre de la Pline.
+* Una descripción de la Pline.
+* La fecha de creación de la misma.
+* Información sobre la Pline (show Metadata).
+* Los pasos que componen la Pline, con una descripción de cada uno de ellos:
+
+Lista de opciones (show step options). Los parámetros del algoritmo que se haya utilizado en cada paso. 
+Lista de parámetros genéticos (show genetic parameters).      
+
+
+
+
+
+
 
 ***
 
