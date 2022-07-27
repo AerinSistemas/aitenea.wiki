@@ -793,6 +793,67 @@ IMAGEN 56
 Figura 3.18. Gestor de llamadas API Swagger
 
 
+### 3.3. Capa de alto nivel
+
+
+##### 3.3.1. Estructura de directorios de aitenea_node-red
+
+Mostramos a continuación una representación esquemática, simplificada, de la estructura de directorios de aitenea-node-red:
+
+|---- aitenea_node-red
+              |---- node_red_data
+                      |---- aitenea_nodes
+                             |---- aitenea-conf
+                                      aitenea_conf.html
+                                      aitenea_conf.js
+                                      package.json
+                             |---- data-csv
+                             |---- data-elasticsearch
+                             |---- data-evaluation
+                             |---- destination-elastic
+                             |---- elastic-conf
+                             |---- manual-data
+                              |---- model-get
+                             |---- pline-run
+                             |---- pline-set
+                             |---- pline-step
+                             |---- redis-sub
+
+La arquitectura de los nodos sigue, tanto para los de AItenea como para el resto de elementos de Node-Red el siguiente esquema:
+
+Nodo-Aitenea:
+
+* Un archivo .js del que define el comportamiento en tiempo de ejecución del nodo. 
+* Un archivo .html que define cómo aparece el nodo con el editor. Contiene tres partes distintas, cada una envuelta en su propia etiqueta <script>:
+- La definición del nodo principal registrada en el editor. Esto define la categoría a la que pertenece, las propiedades editables (valores predeterminados), el icono que usa, etc.. Está dentro de una etiqueta de script JavaScript.
+
+- La plantilla de edición define el contenido del cuadro de diálogo de edición para el nodo. Se define en un script de tipo text / html.
+
+- El texto de ayuda que se muestra en la pestaña de la barra lateral de información. Se define en un script de tipo text / html.
+
+* Un archivo package.json que es un estándar utilizado por los módulos de Node.js para describir su contenido.
+
+En el esquema arriba mencionado cada uno de los directorios que se encuentran en aitenea_nodes contiene los tres tipos de fichero arriba mencionados, que definen la arquitectura del mismo, tal como se ha ejemplificado en el nodo aitenea_conf.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ***
 
 ***
