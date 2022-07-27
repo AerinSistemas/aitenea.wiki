@@ -714,13 +714,83 @@ Haciendo click sobre una de las Pline de la lista, se despliega la siguiente inf
 * Información sobre la Pline (show Metadata).
 * Los pasos que componen la Pline, con una descripción de cada uno de ellos:
 
-Lista de opciones (show step options). Los parámetros del algoritmo que se haya utilizado en cada paso. 
-Lista de parámetros genéticos (show genetic parameters).      
+          -Lista de opciones (show step options). Los parámetros del algoritmo que se haya utilizado en cada paso. 
+
+          -Lista de parámetros genéticos (show genetic parameters).      
 
 
+IMAGEN 48
+Figura 3.10. Descripción de las Plines
 
 
+##### 3.2.2. Reports
 
+La función de este menú es gestionar el estado de la Pline durante su ejecución ofreciendo mensajes con información relevante sobre las mismas, y el control de errores. Estos reportes se despliegan a través del nodo Redis-SUB en la consola Debug de Node-RED.
+
+Haciendo click en la pestaña Reports [Figura 3.11. Descripción pestaña Reports](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.jnrcol50b86p) se despliega información tal como: la fuente de datos, el porcentaje del set de datos que se ha usado para entrenamiento y para test, el score del modelo, listado de errores, etc..
+
+
+IMAGEN 49
+Figura 3.11. Descripción pestaña Reports
+
+
+##### 3.2.3. Algorithms
+
+Haciendo click en la pestaña Algorithms [Figura 3.12. Pantalla de lista de algoritmos](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.bcoys7tovmob) se muestra una lista con los algoritmos implementados en AItenea. Se pueden ordenar según su tipología o según el nombre, y filtrar una u otra categoría, o todos (véase panel derecho).
+
+
+IMAGEN 50
+Figura 3.12. Pantalla de lista de algoritmos
+
+
+Haciendo click sobre un algoritmo de la lista se ofrece información como: el nombre del mismo, tipología, parámetros del algoritmo, parámetros genéticos, etc. También ofrece información sobre la fuente de datos y las variables (X) y objetivo (y) seleccionadas [Figura 3.13. Pantalla de detalle de un algoritmo](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.5sk4zlruk0tb).
+
+
+IMAGEN 51
+Figura 3.13. Pantalla de detalle de un algoritmo
+
+
+##### 3.2.4. Development
+
+Haciendo click en la pestaña Development [Figura 3.14. Descripción pestaña Development](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.j3a8w7pylihg) se despliegan las siguientes pestañas:
+
+* Node-Red.
+* Sphinx Docs.
+* Sphinx Docs Index.
+* Redoc Docs.
+* API Swagger.
+
+IMAGEN 52
+Figura 3.14. Descripción pestaña Development
+
+Haciendo click sobre Node-Red se nos abre el acceso al AItenea Node-Desk [2.1. Un paseo por AItenea Node-Desk](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.uq0p998ogst2) y el usuario puede realizar sus flujos de simulación y crear sus modelos, probar modelos ya creados y hacer sus predicciones, tal como se describe de forma detallada en el capítulo AItenea en 30 minutos. 
+Haciendo click sobre Sphinx Docs [Figura 3.15. Vista proyecto AItenea](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.r9muqhdp2bzp) se abre el acceso a la documentación de la herramienta AItenea, que incluye un manual del usuario, aitenea_core, aitenea_api, aitenea_reports y aitenea_nodes.
+
+
+IMAGEN 53
+Figura 3.15. Vista proyecto AItenea
+
+
+Haciendo click sobre Sphinx Docs Index [Figura 3.16. Listado índices AItenea](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.aldxj9je4uj1) se nos abre el listado de índices AItenea.
+
+
+IMAGEN 54
+Figura 3.16. Listado índices AItenea
+
+
+Haciendo click sobre Redoc Docs [Figura 3.17. Documentación Redoc Docs](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.j97lb69b13sc), se nos abre acceso a la documentación autogenerada por la API.
+
+Ofrece documentación de cada clase, con ejemplos de peticiones y respuestas en el panel derecho.
+
+IMAGEN 55
+Figura 3.17. Documentación Redoc Docs
+
+
+Haciendo click sobre API Swagger [Figura 3.18. Gestor de llamadas API Swagger](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.1ui1ijmpejet) se nos abre una interfaz, como alternativa a un gestor de llamadas a la API (Postman). Este es muy útil para probar diferentes peticiones.
+
+
+IMAGEN 56
+Figura 3.18. Gestor de llamadas API Swagger
 
 
 ***
