@@ -833,25 +833,358 @@ Nodo-Aitenea:
 
 * Un archivo package.json que es un estándar utilizado por los módulos de Node.js para describir su contenido.
 
-En el esquema arriba mencionado cada uno de los directorios que se encuentran en aitenea_nodes contiene los tres tipos de fichero arriba mencionados, que definen la arquitectura del mismo, tal como se ha ejemplificado en el nodo aitenea_conf.
+En el esquema arriba mencionado cada uno de los directorios que se encuentran en _aitenea_nodes_ contiene los tres tipos de fichero arriba mencionados, que definen la arquitectura del mismo, tal como se ha ejemplificado en el nodo _aitenea_conf_.
+
+Los nodos específicos implementados en AItenea para cubrir con los objetivos de nuestro desarrollo han sido agrupados en las siguientes tres categorías, Data Cleaning, Connector y Smart Pipe, según la funcionalidad que desempeñan y que describimos a continuación.
+
+##### 3.3.2. Nodos data cleaning
+
+A través del nodo Data-evaluation el usuario carga un fichero y realiza una estadística básica de los datos obteniendo el valor mínimo, máximo, los percentiles, la media, la varianza, tal como se muestra en la [Figura 3.19. Nodo Data Evaluation](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.fpm5walj7uwi). Es muy útil para hacer un estudio previo básico sobre los datos con los que vayamos a trabajar.
 
 
+IMAGEN 57
+Figura 3.19. Nodo Data Evaluation
 
 
+##### 3.3.3. Nodos connector
 
 
+El usuario dispone de una serie de nodos cuya funcionalidad es de gestionar índices en la base de datos, From-ElasticSearch, Destination-Elastic, o generar un set de datos artificial con Manual-data.
+
+El nodo From-Elasticsearch [Figura 3.20. Nodo From Elasticsearch, identificación de usuario…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.wmza1h1prads) tiene la funcionalidad de acceder a los índices existentes en una base de datos Elasticsearch, a la que el usuario tenga acceso. Al desplegar el nodo se abre la siguiente ventana, donde se nos piden los datos de conexión a la base de datos (pulsando el símbolo lápiz se abre la ventana de conexión de la base de datos) y nombrar el nodo en la opción Node Name.
 
 
+IMAGEN 58
+Figura 3.20. Nodo From Elasticsearch, identificación de usuario 
+
+Posteriormente se abre una ventana en la que se requiere introducir la siguiente información [Figura 3.21. Nodo From Elasticsearch](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.yqtg5bmocp1i):
+
+* Escoger un índice.
+* Seleccionar los atributos X.
+* Seleccionar un valor objetivo Y, si el modelo lo requiere.
+* Se ofrece la posibilidad de seleccionar los datos a través de una query, tal como se muestra en el siguiente código como ejemplo. 
 
 
+IMAGEN 59
 
 
+IMAGEN 60
+Figura 3.21. Nodo From Elasticsearch
 
 
+Se confirma la configuración pulsando en Done.
+ 
+El nodo Destination-Elastic [Figura 3.22. Nodo Destination Elastic](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.vkk76dmr25lx) tiene la funcionalidad de modificar índices existentes o crear nuevos índices. Al desplegar el nodo se abre la siguiente ventana, donde se nos piden los datos de conexión a la base de datos (pulsando el símbolo lápiz se abre la ventana de conexión de la base de datos). Se pide posteriormente la siguiente información:
+
+* Nombrar el índice.
+* Existe la posibilidad de seleccionar que se sobreescriba el índice en caso de que ya exista, si el usuario así lo considera.
 
 
+IMAGEN 61
+Figura 3.22. Nodo Destination Elastic
 
 
+El despliegue del nodo Manual-data [Figura 3.23. Nodo Manual-data](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.8c1bwz6hypx3) abre una ventana, como la que se muestra en las siguientes figuras, que permite introducir un set de datos artificial en formato JSON [Figura 3.24. Nodo Manual-data - Edit JSON](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.crerhidm874h).
+
+
+IMAGEN 62
+Figura 3.23. Nodo Manual-data
+
+
+IMAGEN 63
+Figura 3.24. Nodo Manual-data - Edit JSON
+
+
+La funcionalidad del nodo From-CSV [Figura 3.25. Nodo From CSV autentificación.](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.2zu3ls9yqm3t) es la de gestionar datos desde un CSV, y posteriormente usarlos en los algoritmos implementados en AItenea. En su despliegue se requiere de los siguientes datos por parte del usuario :
+* El nombre del usuario de AItenea.
+* La clave del usuario de AItenea.
+
+
+IMAGEN 64
+Figura 3.25. Nodo From CSV autentificación. 
+
+
+Una vez introducidos los datos se guarda la configuración haciendo click en Done, y se abre una nueva ventana donde el usuario tiene la opción de elegir un índice, en la opción Select a Index, entre los ya existentes y se le muestra un desplegable con las variables de ese índice que el usuario podrá gestionar [Figura 3.26. Nodo From CSV. Acceso a un…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.dvoim3bwd57m).
+
+
+IMAGEN 65
+Figura 3.26. Nodo From CSV. Acceso a un índice creado previamente.
+
+
+Además, el usuario cuenta con la opción de subir un archivo CSV como un nuevo índice siguiendo los siguientes requisitos [Figura 3.27. Nodo From CSV. Subir fichero CSV](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.3veea54ug47x):
+
+* Se debe dar un nombre al nuevo índice en la opción Index Name, los caracteres permitidos son letras, número, guiones y guiones bajos.
+* El usuario debe pulsar en Choose File y elegir archivo de su equipo, este debe contar con una cabecera y tener un delimitador estándar, por ejemplo, comas o espacios.
+* Una vez se pulsa en "Upload CSV" se mostrará un texto de estado que indicará si la subida sigue en curso o ha finalizado, si ocurre un error, se informará con un mensaje de alerta.
+
+
+IMAGEN 66
+Figura 3.27. Nodo From CSV. Subir fichero CSV
+
+##### 3.3.4 Smart pipe
+
+Esta categoría agrupa los nodos cuya funcionalidad es la de crear tuberías, añadir tareas a las mismas, y ejecutar el modelo definido. 
+
+Tal como hemos mencionado anteriormente, una tubería es un flujo completo de funcionalidad que puede realizar cualquiera de las siguientes acciones:
+
+1. Transformar datos según una o varias transformaciones realizadas en serie. 
+2. Transformar los datos y aplicar finalmente  un modelo para entrenamiento.
+3. Aplicar un modelo para entrenamiento sin transformar los datos.
+
+En el nodo Pline-set, como primer paso se nos pide nuestros datos de usuario [Figura 3.28. Nodo Pline-set, identificación de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.bzfifauledkr). Pulsando sobre el símbolo lápiz se puede acceder a los datos de conexión a nuestra base de datos.  Seguidamente se nombra la tubería y se introduce una pequeña descripción de la misma [Figura 3.29. Nodo Pline-set. Introducción de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.obnji1y8ianx).
+
+
+IMAGEN 67
+Figura 3.28. Nodo Pline-set, identificación de usuario
+
+
+Obsérvese que existe la posibilidad de re-escribir la tubería, lo que evidentemente elimina la consecución de acciones de la anterior tubería. 
+
+
+IMAGEN 68
+Figura 3.29. Nodo Pline-set. Introducción de datos pline
+
+El propósito de la tubería es agrupar varios pasos (tareas) que se pueden validar de forma cruzada juntos mientras se establecen diferentes parámetros para cada uno de ellos.
+
+En el despliegue del nodo Pline-step [Figura 3.30. Nodo Pline-step, identificación de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.q6wirk9yrtq), cuya funcionalidad es de introducir sucesivamente tareas a la tubería previamente creada, se nos pide como primer paso acceder con nuestro usuario.
+
+
+IMAGEN 69
+Figura 3.30. Nodo Pline-step, identificación de usuario
+
+
+Seguidamente se nos abrirá una lista con todas las tareas implementadas en AItenea, que pueden ser de transformación (aitenea_transform) o de machine learning (aitenea_ai), en la opción Select Class Type, y se nos despliega la lista de algoritmos de tipo de la clase seleccionado [Figura 3.31. Nodo Pline-step. Selección de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.v3mus6chfkg9).
+
+
+IMAGEN 70
+Figura 3.31. Nodo Pline-step. Selección de tipo de clase y clase
+
+
+IMAGEN 71
+Figura 3.32. Nodo Pline-step. Detalle de clases de ai
+
+
+En el despliegue del nodo Pline-run [Figura 3.33. Nodo Pline-run](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.wd7k7nt8a3tm), cuya funcionalidad es de ‘ejecutar’ la tubería, se nos requerirá:
+
+* Seleccionar una acción de la lista de acciones disponibles: fit, fit_transform, fit_predict, predict.
+
+* Seleccionar el porcentaje del set de datos que se usará para el entrenamiento.
+
+
+IMAGEN 72
+Figura 3.33. Nodo Pline-run
+
+
+Una vez que se ha creado un modelo en AItenea, posteriormente se puede cargar el modelo y usar con nuevos datos para su transformación, o para hacer predicciones. Todo esto a través del nodo Model-get [Figura 3.34. Nodo Model-get, identificación de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.jm5dd0h8nsyl)En la primera ventana de despliegue se nos pide nuestra autentificación.
+
+
+IMAGEN 73 
+Figura 3.34. Nodo Model-get, identificación de usuario
+
+
+Posteriormente se nos abre la ventana de selección del modelo (Select pLine Name), entre los ya existentes en AItenea [Figura 3.35. Nodo Model-get](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.4gj1wkmi2gq7).
+
+
+IMAGEN 74
+Figura 3.35. Nodo Model-get, selección del modelo
+
+
+Una vez seleccionado un modelo, de forma automática se nos despliega toda la información del mismo: la fuente de datos, las variables predictoras (pLine X) y objetivo (pLine y) que se han usado al crear el modelo [Figura 3.36. Nodo Model-get, información del…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.sf8284jf5h60).
+
+
+IMAGEN 75
+Figura 3.36. Nodo Model-get, información del modelo
+
+
+En el despliegue del nodo Redis-SUB [Figura 3.37. Nodo Redis-SUB. Configuración](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.89hk7nfps98n), cuya funcionalidad es de actualizar el estado de ejecución de la Pline mediante un indicador visual y logs en la consola de Node-RED.
+
+* Deberemos introducir una cadena de conexión en el nodo, debe de ser la misma que use AItenea si queremos mantener la funcionalidad en el backend.
+
+Ejemplo de cadena de conexión:
+
+{
+    "host":"0.0.0.0",
+    "port":6379,
+    "password":"password",
+    "db":0
+}
+
+
+IMAGEN 76
+Figura 3.37. Nodo Redis-SUB. Configuración
+
+
+IMAGEN 77
+Figura 3.38. Nodo Redis-SUB. Opciones
+
+
+## 4. Guía de desarrollo
+####
+Este capítulo desea ser una guía, a nivel de desarrollador, a la hora de implementar nuevos algoritmos (de transformación o de machine learning) en la capa de bajo nivel, o para la implementación de nuevos nodos con la funcionalidad deseada en la capa de alto nivel.  
+
+### 4.1 Implementación de algoritmos
+
+Describimos la metodología a seguir, a nivel de desarrollador, a la hora de implementar nuevos algoritmos en AItenea. Tal como se ha explicado en detalle en [3.1. Capa de bajo nivel](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.z34spswqpr08) esta implementación se hace en la capa de bajo nivel, aitenea_core.
+
+El desarrollo de las clases presentes en aitenea_core se fundamenta básicamente sobre dos clases base, base_class_preprocessing, de la que heredan las clases de transformación y base_class_ai, de la que heredan clases cuya función es la de desarrollar algoritmos de machine learning.
+
+A la hora de implementar una nueva funcionalidad en aitenea_core se debe seguir el siguiente esquema de directorios:
+
+nueva_funcionalidad/
+          __init__.py
+          class_name.py
+          _auxiliar_files.py
+          test/
+
+Si ya existe un directorio con algoritmos cuya tipología fuese similar al que se desea implementar, se puede añadir en el mismo directorio el fichero class_name.py, y la clase auxiliar si así se considera [4.1.4.2. Clases auxiliares](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.yf5bxg5ncqi).
+
+Siguiendo la guía de estilos PEP 8 destacamos los siguientes aspectos:
+
+* Los nombres de los módulos deben ir en minúsculas y guión bajo.
+* Los nombres de las clases deben ir en mayúsculas y sin guión bajo.
+* Los nombres de las variables deben ser términos cortos, representativos y en minúsculas.
+* En el método __init__ se deben definir todos los atributos de la clase aunque se inicien en None.
+
+
+##### 4.1.1. Implementación de algoritmos de transformación 
+
+Según requerido por la clase base, los parámetros de la clase de transformación implementada, se deben introducir en forma de diccionario. Para cada parámetro se debe proporcionar: type el tipo del mismo (int, str,..etc), default un valor por defecto, y una variable gen que si toma valor True el parámetro se usa como gen en un algoritmo evolutivo, tal como se muestra en el siguiente ejemplo:
+
+
+class_options = {"parameter1":{"type":"  ","default":"  ","gen":"  "}, 
+
+                 "parameter2":{"type":"  ","default":"  ","gen":"  "},};
+
+self.class_parameters = {"options":class_options};
+
+Los parámetros son los elegidos por el programador y deben de ser representativos del algoritmo implementado.
+
+Cualquier clase de transformación que se desee implementar debe de contener, según requerido por la clase base, los siguientes métodos: get_info, init_selector, fit, transform, fit_transform.
+ 
+El método get_info debe ofrecer información general sobre el algoritmo implementado: atributos, objetivo, funcionalidad.
+
+El método init_selector es el método en el cual se realiza la inicialización del algoritmo, en caso de que sea necesario.
+
+El método fit es implementado por cada estimador, acepta como entrada de datos los atributos X del modelo y la variable objetivo Y, para los modelos supervisados. Normalmente, el estimador realiza la validación de parámetros y los datos. También es responsable de estimar los atributos de los datos de entrada y almacenar los atributos del modelo y finalmente devolver el resultado a través del parámetro self.
+
+El método transform acepta como datos de entrada los atributos X. Los parámetros generados a partir del método fit, aplicados sobre el modelo devuelven un conjunto de datos transformados.
+
+El método fit_transform aplica en un mismo paso el fit y posteriormente transform. Recibe como datos de entrada los atributos X y la variable objetivo Y, y devuelve como salida el set de datos transformado.
+
+##### 4.1.2. Implementación de algoritmos de machine learning
+
+Según requerido por la clase base, los parámetros de la clase de machine learning implementada se deben introducir en forma de diccionario, tal como se muestra en el siguiente ejemplo:
+
+class_options={"parameter1":{"type":"  ",”range”:” “, "default":"  ","gen":"  "},
+                            "parameter2":{"type":"  ",”range”:” “, "default":"  ","gen":"  "},};
+self.class_parameters ={"options":class_options};
+class_genetic_parameters = {"fitness_functions": {"type": "  ", "range": ["  "], "default": ["  "]}};
+
+self.class_genetic_parameters = {"options": class_genetic_parameters};
+
+
+Los parámetros son los elegidos por el programador como representativos del algoritmo implementado. Si el modelo implementado se usa dentro de un algoritmo genético se debe proporcionar la función fitness que determinará la selección de los mejores individuos que seguirán evolucionando.
+
+Cualquier clase de machine learning que se desee implementar debe de contener, según requerido por la clase base, los siguientes métodos: get_info, init_selector, fit, predict, fit_predict, score.
+
+El método get_info debe ofrecer información general sobre el algoritmo implementado: atributos, funcionalidad, objetivo.
+
+El método init_selector es el método en el cual se realiza la inicialización del algoritmo, en caso de que sea necesario.
+
+El método fit toma los datos de entrenamiento como argumentos, que pueden ser una matriz X en el caso del aprendizaje no supervisado, o dos matrices X e Y en el caso del aprendizaje supervisado, y se ajusta el modelo. El modelo en el método de ajuste puede ser tan simple como resolver una ecuación dada o tan complicado como un modelo de aprendizaje automático. El método devuelve el resultado a través del parámetro self.
+
+El método predict acepta como datos de entrada los atributos X. A partir de los parámetros generados en el método fit, se realiza una predicción sobre nuevos datos presentados al algoritmo y se devuelve el resultado de la predicción.
+
+El método fit_predict realiza el fit y predict en un mismo paso. Los datos de entrada son los atributos X y el objetivo Y, y devuelve el resultado de la predicción.
+
+El método score introduce la función de evaluación, a través de class_genetic_parameters, que se usará como métrica cuando el algoritmo implementado se usa en un algoritmo genético.
+
+##### 4.1.3. Datos de entrada/salida de los modelos
+
+La entrada de los modelos y transformaciones, o tuberías, siempre serán un dataframe de Dask. En cuanto a las particiones, se considera que una buena práctica es no multiplicar innecesariamente el número de particiones, particiones de unos 100MB puede ser una buena elección. 
+
+dataframe.repartition(partition_size='100MB')
+
+En cuanto a las salidas. Todos los modelos deben producir arrays de Dask, incluso en el hipotético caso de que sean un único valor. Por su lado, las transformaciones deben generar un dataframe de Dask, bien heredando las columnas de la entrada o generando nuevas columnas, en el caso de que la transformación genere nuevos atributos o incluso un nuevo dataframe. 
+
+##### 4.1.4. Consejos de buenas prácticas
+
+###### 4.1.4.1 Uso de decoradores
+
+Los decoradores son muy útiles para reutilizar código que desempeñan tareas comunes, y ayudan a que nuestro código sea más corto y limpio. En AItenea seguimos en esta línea y hemos implementado decoradores. Tanto en las clases de transformación como en las clases de machine learning los módulos: fit, fit_transform y fit_predict deben incluir @fit_decorator. Es una función que asegura la coherencia, entre la entrada y la salida de los datos en cada tarea del flujo de simulación.
+
+###### 4.1.4.2 Clases auxiliares
+
+Es aconsejable que los métodos de las clases implementadas en AItenea sean concisos, sencillos, con pocas líneas de código. Si el algoritmo que se desea implementar comprende cálculos laboriosos se recomienda construir una clase auxiliar en la que se desarrolle parte de la algoritmia necesaria. Exponemos un breve ejemplo ilustrativo:
+
+
+IMAGEN 78
+
+
+Los métodos set_parameter y calculate, de la clase auxiliar _MiClaseAux tienen la funcionalidad, el primero de establecer los valores por defecto de los parámetros del modelo, y el segundo, implementar la algoritmia del modelo.
+
+##### 4.1.5 Ejemplo implementación de algoritmos
+
+En el siguiente ejemplo mostramos cómo se ha implementado el algoritmos K-Means. Siendo un algoritmo de machine learning hereda de la clase base_class_ai.py y se realizan los import necesarios. Contiene obligatoriamente, tal como es requerido por la clase base, los métodos get_info, init_selector, fit, predict, fit_predict, score. Como mejora se ha incluido el método calculate_optima_nclasses que dado un rango (1, max_class), max_class siendo el número máximo de agrupaciones, devuelve el número óptimo de clusters.
+
+Los parámetros del algoritmo y los parámetros genéticos, si existieran, se deben escribir como una variable de clase. 
+
+A continuación describimos cómo se deben escribir estas variables y qué campos deben contener:
+
+* Debe ser un diccionario: options = {}
+* Cada variable (hiperparámetro) debe ser una entrada (key) del diccionario anterior que a su vez debe contener un diccionario con los siguientes campos:
+
+-_type:_ tipo python para la variable, si se trata de una lista de opciones el tipo debe ser list. Los tipos aceptados son los siguientes: int, float, bool, str, etc. https://www.w3schools.com/python/python_datatypes.asp
+
+-_range:_ [min, step, max] si el máximo y el mínimo coinciden no hay límites para la variable, si el paso en None el valor puede coger cualquier valor válido para su tipo. Si el tipo es list el rango es una lista con todos los valores posibles, ya sean números, strings o mezcla de ambos.
+
+-_default:_ valor por defecto de híperpárametro.
+
+-_gen:_ booleano, que indica si este híperparámetro se usará (True) o no (False) como híperparámetro genético. 
+
+La función fitness, que determinará la selección de los mejores individuos que seguirán evolucionando en un algoritmo genético, se debe introducir de la siguiente forma:
+
+* Debe ser un diccionario: genetic_parameters
+* Debe contener la entrada (Key) fitness_function, que debe contener un diccionario con los siguientes campos:
+-_type: _tipo python para la variable (list, int, etc..).
+-_range:_ rango de posibles valores.
+-_default:_ valor por defecto.
+
+
+IMAGEN 79
+
+
+IMAGEN 80
+
+
+IMAGEN 81
+
+
+IMAGEN 82
+
+
+### 4.2 Implementación de nuevos nodos
+
+Tal como hemos detallado en [3.3. Capa de alto nivel](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.96hpr7e06ggg), hemos implementado nuevos nodos para cubrir con la funcionalidad deseada para nuestro framework. Estos nodos tienen un propósito muy bien definido, y se han agrupado según la funcionalidad que desempeñan para una mejor visibilidad y claridad.
+
+Como ejemplo de codificación de uno de estos nodos y siguiendo la arquitectura descrita anteriormente para la capa de alto nivel aitenea_node-red, presentamos en este caso el nodo Manual-data, mostrando ejemplo de los ficheros que los define:
+
+**manual-data.js**
+
+
+IMAGEN 83
+
+**manual-data.html**
+
+
+IMAGEN 84
+
+
+IMAGEN 85
+
+**package.json**
+
+IMAGEN 86
 
 
 ***
