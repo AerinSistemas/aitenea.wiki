@@ -496,7 +496,7 @@ A continuación describimos cada uno de los bloques que constituyen una tubería
 
 Cargamos nuestro fichero de datos a través de alguna de las fuentes de datos disponibles, tal como se ha detallado en [2.2.1. Selección de los datos](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.mocz5xb9da6j). Estos datos sólo deberán cumplir un requisito, contener los mismos atributos que se usaron para entrenar el modelo.
 
-##### 2.3.1 Carga de modelos
+##### 2.3.2 Carga de modelos
 
 Todas las tuberías entrenadas se encuentran guardadas en AItenea y son accesibles mediante el nodo Model-get. En la primera ventana de despliegue se nos pide nuestra autentificación [Figura 2.30. Nodo Model-get, identificación de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.wzz1x4c78bjl).
 
@@ -519,14 +519,76 @@ IMAGEN 33
 Figura 2.32. Nodo Model-get, despliegue de la información del modelo
 
 
+##### 2.3.3 Ejecutar el modelo
+
+Se ejecuta el modelo a través del nodo Pline-run, realizando en este caso un predict para hacer una nueva predicción con el set de datos actualizado. Se nos pide primeramente autentificarse para posteriormente seleccionar la acción deseada [Figura 2.33. Nodo Pline-run, selección de…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.iwc7j3km7c52).
 
 
+IMAGEN 34
+Figura 2.33. Nodo Pline-run, selección de la acción a realizar
 
 
+## 3. Fundamentos
+
+#### En este capítulo describimos con más detalle la capa de bajo nivel y la capa de alto nivel de AItenea. También se hace una descripción detallada del panel de control de AItenea, explicando sus funcionalidades. 
+
+### 3.1. Capa de bajo nivel
+
+La capa de bajo nivel, denominada aitenea_core, está formada por las diferentes funcionalidades, clases y metaclases que conforman la funcionalidad central del sistema. En ella encontramos unas clases base que deberán ser heredadas por cualquier algoritmo que se desee incorporar, también encontraremos los elementos que permiten incorporar las tuberías para ejecución de los algoritmos.
+
+##### 3.1.1. Estructura de la capa de bajo nivel
+
+La capa de bajo nivel ha sido organizada con la siguiente estructura de directorios:
+
+              |---- aitenea_core
+              |---- aitenea_transform
+              |---- clustering
+              |---- ensemble
+              |---- linear_models
+                           base_class_ai.py
+                           base_class_preprocessing.py
+                           decorators.py
+                           perpetuity.py
+                           pfactory.py
+
+Aitenea_core incluye los elementos básicos que conforman la capa de bajo nivel y los métodos o algoritmos introducidos, ya sean de transformación o métodos de machine learning. Estos algoritmos requieren ser introducidos dentro de su propio directorio y deben estar conformados por una clase principal que herede de base_class_preprocessing.py o de base_class_ai.py, este directorio puede contener otros archivos auxiliares (clases o conjuntos de métodos) si se considera necesario y siempre para uso interno de la clase principal. Es obligado escribir estos archivos auxiliares precedidos de un guión, al igual que los métodos que contenga, el propósito siempre es distinguir claramente entre los métodos perceptivos y los auxiliares. Si ya existe un directorio con algoritmos cuya tipología fuese similar al que se desea implementar, se puede añadir en el mismo directorio el fichero con la clase correspondiente.
+
+Dentro del directorio aitenea_transform están agrupados todos los algoritmos de transformación implementados en AItenea. 
+
+El directorio clustering agrupa los algoritmos de machine learning de clusterización, p. ej. Kmeans. 
+
+El directorio ensemble agrupa los algoritmos de machine learning llamados algoritmos de conjunto, p. ej. Random Forest. 
+
+El directorio _linear_models_ agrupa los algoritmos de machine learning que describen la relación lineal entre las variables del modelo, p. ej. regresión lineal.
+
+_Base_class_preprocessing.py_ es la clase base que se encarga de establecer las reglas imprescindibles para realizar una clase cuya funcionalidad es la de transformar datos. Se trata de una clase madre de la que deben heredar todas las clases que se implementen para transformar datos, las implementadas en aitenea_transform.
+
+_Base_class_ai.py_ es la clase base de la que heredarán todas las clases que implementan algoritmos de machine learning, con la finalidad de que las clases de inteligencia artificial deban construirse de una forma determinada usando métodos abstractos. 
+
+_Pfactory.py_es la clase base que tiene la función de construir tuberías. Las tuberías son elementos capaces de aplicar de forma secuencial una lista de transformaciones unidas a un modelo o estimador al final de la misma. Es necesario que los pasos intermedios no contengan modelos, únicamente transformaciones. En algún caso puede resultar interesante solo unir transformaciones sin estimador final, esta última opción también debe ser contemplada. 
+
+_Perpetuity.py_ tiene la funcionalidad de gestionar los modelos de AItenea: listar los modelos creados, guardar modelos, o cargar un modelo previamente creado. 
+
+_Decorators.py _es una función que asegura la coherencia, entre la entrada y la salida de los datos en cada tarea (paso) de la tubería.
+
+Todos los algoritmos implementados deben superar una serie de pruebas unitarias y pruebas de integración. A tal efecto en el directorio de cada algoritmo se encuentra un directorio test donde se encuentran toda las pruebas que se han realizado, de los cuales se presentan a continuación para cada algoritmos, algún ejemplo. 
+
+Todos los algoritmos implementados en esta capa a nivel de código, tienen su representación gráfica en el nodo Pline-step sin que el programador tenga que hacer ningún esfuerzo de codificación. En [Figura 3.1. Listado, en el nodo Pline-…](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=id.ub3ku1ghuu0h)  se muestran algunos algoritmos implementados en AItenea.
 
 
+IMAGEN 35
+Figura 3.1. Listado, en el nodo Pline-step, de los tipos de algoritmos implementados en AItenea
 
-c
+
+IMAGEN 36
+Figura 3.2. Listado, en el nodo Pline-step, de los algoritmos implementados en AItenea
+
+
+##### 3.1.2. Algoritmos de transformación
+
+###### 3.1.2.1. StandardScaler
+
+
 ***
 
 ***
