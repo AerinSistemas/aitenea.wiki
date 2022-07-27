@@ -530,7 +530,7 @@ Figura 2.33. Nodo Pline-run, selección de la acción a realizar
 
 ## 3. Fundamentos
 
-#### En este capítulo describimos con más detalle la capa de bajo nivel y la capa de alto nivel de AItenea. También se hace una descripción detallada del panel de control de AItenea, explicando sus funcionalidades. 
+ En este capítulo describimos con más detalle la capa de bajo nivel y la capa de alto nivel de AItenea. También se hace una descripción detallada del panel de control de AItenea, explicando sus funcionalidades. 
 
 ### 3.1. Capa de bajo nivel
 
