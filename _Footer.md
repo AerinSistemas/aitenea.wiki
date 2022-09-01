@@ -93,8 +93,10 @@ When executing the deployment script, it will ask us for our custom values, if w
 - Node-RED: 1880.
 
 
+![Figure 1.1 Deployment for production](https://github.com/AerinSistemas/aitenea/blob/main/IMAGEN%201.pnghttps://github.com/AerinSistemas/aitenea/blob/main/IMAGEN%201.png)
+
 Figura 1.1 Despliegue de producción
-IMAGEN 1
+
 
 
 * Iniciar Django y Redis. Situados en el directorio raíz ejecutamos:
