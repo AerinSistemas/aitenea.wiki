@@ -29,7 +29,7 @@ sudo apt install git-all
 
 **sudo apt install bash-completion**
 
-* Se requiere instalar Docker (si se quiere hacer un despliegue para desarrollo), y se recomienda seguir las instrucciones del desarrollador:
+* It is necessary to install Docker for the development deployment, and we hardly recommend to follow the developer instructions:
 
 [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
 
@@ -43,45 +43,51 @@ sudo apt install git-all
       
 **RUN mkdir /opt/aitenea/data/csv/**
 
-### 1.3. Despliegue
+### 1.3. Deployments
 #### 
-Actualmente AItenea cuenta con tres opciones de despliegue:
+ 
+There are three deployment options available for AItenea:
 
-* **Desarrollo:** Despliegue usando Docker y recarga de nodos automática al modificar su código.
+* **Development:**  deployment using Docker and automatic node reloading when modifying the code.
 
-* **Producción:** Despliegue sin Docker.
+* **Production:** deployment without Docker.
 
-* **Producción en varios equipos:** Despliegue sin Docker, separando Node-RED y Django/Redis  en 2 equipos diferentes.
+* **Production, in various computers:** Dedeployment without Docker, separating Node-RED and Django/Redis in two different computers..
 
-El código desarrollado para este proyecto está disponible en el repositorio Git:
+
+The code is available on the Git repository at :
 [https://github.com/AerinSistemas/Aitenea](https://github.com/AerinSistemas/Aitenea).
 
-Para clonar el repositorio:
+In order to clone the repository the following command should be used:
 
 **git clone https://github.com/AerinSistemas/Aitenea.git**
 
-##### 1.3.1 Despliegue para desarrollo (con Docker)
+##### 1.3.1 Deployment for development (with Docker)
 
-Si deseamos desplegar la opción de desarrollo se deben seguir los siguientes pasos:
-* Generar el entorno. Nos situamos dentro del directorio raíz de AItenea y ejecutamos:
+The following steps are required iIf we want to deploy the option for development:
+
+* Generate the environment. In the AItenea root directory we use the following command:
            
    **make devel** 
 
-* Iniciar el entorno. Una vez ejecutado el paso anterior, usamos el siguiente comando:
+* Start the environment. Once we fulfill the previous step we use the following command:
 
   **make run** 
 
-Para un despliegue correcto, desde cero, previamente se deben borrar todos los contenedores, volúmenes e imágenes relacionados con AItenea. 
+In order to get a correct deployment, from the scratch, all containers, volumes and images related with AItenea must be previously deleted.
 
-##### 1.3.2. Despliegue para producción (sin Docker)
+##### 1.3.2.  Deployment for production (without Docker)
 
-Si deseamos desplegar la opción de producción se deben seguir los siguientes pasos:
 
-* Generar entorno de producción. Situados dentro de la carpeta raíz de AItenea ejecutamos:
+ 
+If we deploy the production option of AItenea the following steps must be followed:
+
+* Generate the environment. In the AItenea root directory we use the following command 
 
 **make production**
 
-Al ejecutar el _script_ de despliegue, este nos preguntará por nuestro valores personalizados, si no queremos modificarlo, al pulsar _Enter_ se asignan los valores por defecto ([Figura 1.1 Despliegue de producción](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=id.n98y4mj73ou1)):
+When executing the deployment script, it will ask us for our custom values, if we do not want to modify them press Enter and the default values are assigned ([Figure 1.1 Deployment for production](https://docs.google.com/document/d/18Ex4iv5YT-VmWoluWTmOVCAeEL0e_C0FJ2mN-_SEvoI/edit#bookmark=kix.ze2ygdnfby73)):
+
 - Django: 7000.
 - Redis: 6379.
 - Node-RED: 1880.
