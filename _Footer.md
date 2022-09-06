@@ -109,15 +109,17 @@ Figura 1.1 Despliegue de producción
 
 ##### 1.3.3. Despliegue para producción en varios equipos
 
-AItenea cuenta con una opción de despliegue en la cual la parte de Django/Redis y la parte de Node-Red se puedan desplegar en equipos diferentes [Figura 1.2. Representación esquemática de despliegue en varios equipos](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#bookmark=kix.dcuihyw0cunt).
+AItenea has a deployment option in which the Django/Redis and Node-Red can be deployed on different computers ([Figure 1.2. Schematic representation of deployment on multiple computers](https://docs.google.com/document/d/18Ex4iv5YT-VmWoluWTmOVCAeEL0e_C0FJ2mN-_SEvoI/edit#bookmark=kix.a72hy83bov5m)).
 
-El script pedirá introducir la IP pública del equipo donde estará desplegada la otra parte de AItenea: 
+The script will prompt us to enter the public IP of the computer where the other part of aitenea will be deployed: 
 
-* Al desplegar el entorno de Node-RED deberemos introducir la IP de Django/Redis.
+* When deploying  Node-RED we must enter the IP for Django/Redis.
 
-* Al desplegar el entorno de Django/Redis debemos introducir la IP de Node-RED.
+* When deploying Django/Redis we must enter the IP for Node-RED.
 
-Cuando el script lo pida, deberemos definir los puertos externos que queramos usar, si no introducimos puertos se asignan los valores por defecto:
+
+The script will asks us to define the external ports that we want to use, otherwise the default values will be assigned:
+
 
 -Django: 7000.
 
@@ -127,8 +129,7 @@ Cuando el script lo pida, deberemos definir los puertos externos que queramos us
 
 
 
-IMAGEN 2
-Figura 1.2. Representación esquemática de despliegue en varios equipos
+![Figure 1.2. Schematic representation of deployment on multiple computers](https://github.com/AerinSistemas/aitenea/blob/main/docs/Images/IMAGEN%202.png)
 
 
 
