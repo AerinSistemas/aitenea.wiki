@@ -135,34 +135,35 @@ The script will asks us to define the external ports that we want to use, otherw
 
 Figura 1.2. Representación esquemática de despliegue en varios equipos
 
-Despliegue en el primer equipo:
+Deployment on the first computer:
 
-* Generamos el entorno para Django/Redis con el siguiente comando:
+* Generate Django/Redis environment with the following command:
 
 **make production-backend**
 
-Nos pedirá introducir IP y puertos del equipo.
+Will prompt us to enter the IP and Port values.
 
-* Iniciamos Django y Redis, a través del comando:
+* Start Django and Redis with the following command:
 
 **make run-production-backend **
 
-Despliegue en el segundo equipo:
+Deployment on the second computer:
 
-* Generamos el entorno para Node-RED con el siguiente comando:
+* Generate Node-RED environment with the following command:
 
 **make production-nodered**
 
-Nos pedirá introducir IP y puertos del equipo.
+Will prompt us to enter IP and Port values.
 
-* Iniciamos Node-RED, a través del comando:
+* Start Node-RED environment with the following command:
 
 **make run-production-nodered **
 
-### 1.4 Estructura del repositorio AItenea
+### 1.4  AItenea repository structure
+
 ####
 
-Una vez que el usuario haya instalado AItenea siguiendo las indicaciones [1.3. Despliegue](https://docs.google.com/document/d/17nXjfgIb6YkRlHJR84BJtloiP9TP4fW2EUEtypmrxyo/edit#heading=h.gyzh312kb0cm) se encuentra una estructura de directorios como la que describimos a continuación:
+Once the user has installed AItenea following the indications ([1.3. Deployments](https://docs.google.com/document/d/18Ex4iv5YT-VmWoluWTmOVCAeEL0e_C0FJ2mN-_SEvoI/edit#heading=h.gyzh312kb0cm)) is viewing a directory structure like the one described below:
 
 aitenea/
 
